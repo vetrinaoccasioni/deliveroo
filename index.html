@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Deliveroo di Bisesi Gianluca</title>
+<meta name="description" content="Gestione operativa del delivery per ristoranti: ordini e cucina in tempo reale, picking guidato, menu e disponibilità, coordinamento rider, allarmi, recensioni e riconciliazione di cassa. Dati solo sul dispositivo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="App Deliveroo di Bisesi Gianluca">
+<meta property="og:title" content="App Deliveroo di Bisesi Gianluca">
+<meta property="og:description" content="Automatizza il flusso tra cucina, cassa e piattaforma delivery: ordini in tempo reale, picking guidato, allarmi immediati e riconciliazione a fine turno.">
+<meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Deliveroo di Bisesi Gianluca">
+<meta name="twitter:description" content="Ordini, cucina, rider e cassa del tuo delivery in un'unica app, con allarmi in tempo reale.">
+<meta name="twitter:image" content="https://gianlucabisesisocialmediamanager.space/og-condivisione.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#eef2f7;color:#16324f}
+header{background:linear-gradient(135deg,#0d2342,#1f4e79);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+header .gym{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#ffd97a;font-weight:700}
+header h1{margin:2px 0 0;font-size:1.18rem;line-height:1.25}
+header .sub{font-size:.82rem;opacity:.85;margin-top:2px}
+header .bell{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.95rem}
+header .bell b{background:#b03a2e;color:#fff;border-radius:999px;padding:0 7px;margin-left:4px;font-size:.8rem}
+main{max-width:1180px;margin:0 auto;padding:14px 12px 60px}
+.tester{background:#fff8e1;border:2px solid #e0a800;border-radius:14px;padding:14px 16px;margin:12px 0;text-align:center;box-shadow:0 1px 5px rgba(13,35,66,.08)}
+.tester .btn{background:#1f4e79;font-size:1rem;padding:12px 18px;border-radius:10px}
+.tester .strong{font-weight:800;margin:8px 0 2px;color:#0d2342}
+.tester .small{font-size:.82rem;color:#5d7186;margin:2px 0 0}
+.avviso{background:#e6f7f5;border:1.5px solid #00a99b;border-radius:12px;padding:11px 14px;margin:12px 0;font-size:.88rem;color:#0b4f47}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0}
+nav button{border:1px solid #b9c9da;background:#fff;color:#1f4e79;border-radius:999px;padding:7px 13px;font-size:.88rem;cursor:pointer;font-weight:600}
+nav button.on{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 5px rgba(13,35,66,.08)}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:#0d2342}
+.card h3{margin:14px 0 6px;font-size:.95rem;color:#1f4e79}
+label{display:block;font-size:.82rem;font-weight:600;color:#39506b;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #b9c9da;border-radius:9px;font-size:.95rem;background:#fff;color:#16324f}
+textarea{resize:vertical}
+.btn{display:inline-block;background:#1f4e79;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-size:.92rem;cursor:pointer;font-weight:600;margin:4px 4px 4px 0;text-decoration:none}
+.btn.teal{background:#00a99b}.btn.gold{background:#c98a12}.btn.red{background:#b03a2e}.btn.grey{background:#5d7186}.btn.small{padding:6px 11px;font-size:.83rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border-bottom:1px solid #e2e9f1;padding:7px 6px;text-align:left;vertical-align:top}
+th{color:#39506b;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700}
+.pill.ok{background:#e2f4e5;color:#1e7a34}.pill.warn{background:#fdf0d5;color:#96660a}.pill.bad{background:#fbe3e0;color:#b03a2e}.pill.info{background:#e3ecf7;color:#1f4e79}.pill.teal{background:#d9f5f1;color:#00796b}
+.mut{color:#5d7186;font-size:.85rem}
+.big{font-size:1.5rem;font-weight:800;color:#0d2342}
+.hidden{display:none!important}
+/* Bacheca KDS */
+.kds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}
+@media(max-width:900px){.kds{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.kds{grid-template-columns:1fr}}
+.kcol{background:#e8eef5;border-radius:12px;padding:9px;min-height:120px}
+.kcol h3{margin:2px 2px 9px;font-size:.86rem;color:#0d2342;text-transform:uppercase;letter-spacing:.05em}
+.ord{background:#fff;border-radius:11px;padding:11px 12px;margin:0 0 9px;box-shadow:0 1px 4px rgba(13,35,66,.13);border-left:6px solid #1f4e79}
+.ord.t-ok{border-left-color:#1e7a34}.ord.t-warn{border-left-color:#e0a800}.ord.t-bad{border-left-color:#b03a2e;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 1px 4px rgba(13,35,66,.13)}50%{box-shadow:0 0 0 4px rgba(176,58,46,.35)}}
+.ord .top{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.ord .num{font-weight:800;font-size:1.05rem;color:#0d2342}
+.ord .eta{font-weight:800;font-size:.86rem}
+.ord ul{margin:7px 0;padding-left:17px;font-size:.9rem}
+.ord .tot{font-weight:800;color:#0d2342}
+.pick{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed #e2e9f1;font-size:.9rem}
+.pick input{width:auto;margin-top:3px;transform:scale(1.3)}
+.pick.done span{text-decoration:line-through;color:#5d7186}
+.alert-it{border-left:5px solid #e0a800;background:#fffdf3;border-radius:8px;padding:9px 11px;margin:7px 0;font-size:.9rem}
+.alert-it.bad{border-left-color:#b03a2e;background:#fdf3f2}
+.alert-it.ok{border-left-color:#1e7a34;background:#f3faf4}
+.alert-it.read{opacity:.55}
+.stars{color:#c98a12;font-size:1.05rem;letter-spacing:2px}
+.loadbar{height:12px;background:#e2e9f1;border-radius:99px;overflow:hidden;margin:6px 0}
+.loadbar>i{display:block;height:100%;background:linear-gradient(90deg,#00a99b,#e0a800,#b03a2e)}
+.sect{display:none}.sect.on{display:block}
+#stampa{display:none}
+@media print{
+  body>*{display:none!important}
+  body>#stampa{display:block!important;color:#000;font-family:monospace}
+  #stampa h1{font-size:22pt;text-align:center;margin:0}
+  #stampa .ctr{text-align:center}
+  #stampa table{width:100%;font-size:14pt;border-collapse:collapse}
+  #stampa td{border-bottom:1px dashed #000;padding:5px 2px}
+  #stampa .tot{font-size:16pt;font-weight:bold;text-align:right;margin-top:10px}
+}
+</style>
+<script>window.goatcounter={path:function(p){return '/deliveroo'+p}}</script>
+<script data-goatcounter="https://vetrinaoccasioni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header style="position:sticky">
+  <div class="gym">Gestione delivery · Cucina · Cassa</div>
+  <h1>🛵 App Deliveroo di Bisesi Gianluca</h1>
+  <div class="sub">Ordini in tempo reale, picking guidato, rider, allarmi e riconciliazione di cassa — dati solo su questo dispositivo</div>
+  <button class="bell" id="bellBtn" title="Centro notifiche">🔔<b id="bellBadge" class="hidden">0</b></button>
+</header>
+
+<main>
+  <div class="tester">
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfJTS2Oi8ita6qamXRVQevJ0YNheMk2NVEzEkaOAszwXXUfFA/viewform" target="_blank" rel="noopener">🧪 Diventa tester — provala gratis in anteprima</a>
+    <p class="strong">Per te l'app sarà gratuita per sempre, in maniera illimitata.</p>
+    <p class="small">Lascia la tua email Gmail: ti invitiamo alla prova ufficiale su Google Play.</p>
+  </div>
+
+  <div class="avviso">ℹ️ <b>Versione operativa autonoma:</b> questa app gestisce l'intero flusso del delivery (cucina, cassa, rider, report) in locale su questo dispositivo. Il collegamento <b>live</b> alla piattaforma Deliveroo verrà attivato con le credenziali API partner del ristorante (Deliveroo Partner Hub): fino ad allora gli ordini si inseriscono e si gestiscono qui, senza passaggi manuali.</div>
+
+  <nav id="tabs">
+    <button data-v="bacheca" class="on">🍳 Bacheca ordini</button>
+    <button data-v="nuovo">➕ Nuovo ordine</button>
+    <button data-v="menu">📖 Menu</button>
+    <button data-v="rider">🛵 Rider ed eccezioni</button>
+    <button data-v="avvisi">🔔 Avvisi</button>
+    <button data-v="recensioni">⭐ Recensioni</button>
+    <button data-v="cassa">🧾 Cassa e report</button>
+    <button data-v="admin" id="adminBtn">🔒 Impostazioni</button>
+  </nav>
+
+  <!-- BACHECA -->
+  <section id="v-bacheca" class="sect on">
+    <div class="card">
+      <h2>🍳 Bacheca ordini (KDS)</h2>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <span>Carico cucina: <b id="loadTxt">0 ordini attivi</b></span>
+        <span>Tempo di preparazione attuale: <b id="prepTxt">15 min</b></span>
+        <span id="pauseTxt"></span>
+      </div>
+      <div class="loadbar"><i id="loadBar" style="width:0%"></i></div>
+      <div style="margin-top:6px">
+        <span class="mut">Imposta tempo di preparazione:</span>
+        <button class="btn small grey" onclick="setPrep(10)">10 min</button>
+        <button class="btn small grey" onclick="setPrep(15)">15 min</button>
+        <button class="btn small grey" onclick="setPrep(20)">20 min</button>
+        <button class="btn small grey" onclick="setPrep(30)">30 min</button>
+        <button class="btn small red" id="pauseBtn" onclick="togglePause()">⏸️ Pausa ordini</button>
+        <button class="btn small teal" onclick="generaOrdineProva()">🎲 Genera ordine di prova</button>
+      </div>
+    </div>
+    <div class="kds">
+      <div class="kcol"><h3>🕐 In attesa <span id="c-att"></span></h3><div id="col-attesa"></div></div>
+      <div class="kcol"><h3>👨‍🍳 In preparazione <span id="c-pre"></span></h3><div id="col-preparazione"></div></div>
+      <div class="kcol"><h3>📦 Pronto al ritiro <span id="c-pro"></span></h3><div id="col-pronto"></div></div>
+      <div class="kcol"><h3>✅ Completati <span id="c-com"></span></h3><div id="col-completati"></div></div>
+    </div>
+  </section>
+
+  <!-- NUOVO ORDINE -->
+  <section id="v-nuovo" class="sect">
+    <div class="card">
+      <h2>➕ Nuovo ordine manuale</h2>
+      <div class="grid">
+        <div><label>Canale</label><select id="nCanale"><option value="deliveroo">🛵 Deliveroo</option><option value="tavolo">🍽️ Tavolo / sala</option><option value="asporto">🥡 Asporto diretto</option></select></div>
+        <div><label>Metodo di pagamento</label><select id="nMetodo"><option value="piattaforma">💳 Piattaforma (Deliveroo)</option><option value="carta">💳 Carta al locale</option><option value="contanti">💶 Contanti</option></select></div>
+      </div>
+      <label>Cliente / note (facoltativo)</label><input id="nCliente" placeholder="Es. Mario R. — senza cipolla">
+      <h3>Articoli dal menu</h3>
+      <div id="nArticoli"></div>
+      <p>Totale ordine: <b class="big" id="nTotale">€ 0,00</b></p>
+      <button class="btn teal" onclick="creaOrdineDaForm()">✅ Crea ordine</button>
+      <span class="mut">L'ordine entra in bacheca «In attesa», con allarme sonoro.</span>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="v-menu" class="sect">
+    <div class="card">
+      <h2>📖 Menu, prezzi e disponibilità</h2>
+      <label>🔎 Cerca piatto o ingrediente</label><input id="mCerca" placeholder="Es. margherita, glutine, pollo…" oninput="rMenu()">
+      <div id="menuList"></div>
+    </div>
+    <div class="card">
+      <h2 id="mFormTitle">➕ Aggiungi piatto</h2>
+      <input type="hidden" id="mId">
+      <div class="grid">
+        <div><label>Nome piatto *</label><input id="mNome" placeholder="Es. Pizza Margherita"></div>
+        <div><label>Categoria</label><input id="mCat" placeholder="Es. Pizze, Primi, Dolci…"></div>
+      </div>
+      <label>Descrizione</label><input id="mDesc" placeholder="Ingredienti principali">
+      <label>Allergeni (separati da virgola)</label><input id="mAll" placeholder="Es. glutine, latte, uova">
+      <label>Extra disponibili (separati da virgola)</label><input id="mExtra" placeholder="Es. mozzarella extra, funghi, piccante">
+      <div class="grid">
+        <div><label>Prezzo al tavolo (€) *</label><input id="mPrezzoT" type="number" step="0.10" min="0"></div>
+        <div><label>Prezzo delivery (€) *</label><input id="mPrezzoD" type="number" step="0.10" min="0"></div>
+      </div>
+      <button class="btn" onclick="salvaPiatto()">💾 Salva piatto</button>
+      <button class="btn grey" onclick="resetFormPiatto()">Annulla modifica</button>
+    </div>
+  </section>
+
+  <!-- RIDER -->
+  <section id="v-rider" class="sect">
+    <div class="card">
+      <h2>🛵 Ordini pronti e rider</h2>
+      <div id="riderList"></div>
+    </div>
+    <div class="card">
+      <h2>⚠️ Registra eccezione</h2>
+      <div class="grid">
+        <div><label>Tipo</label><select id="eTipo"><option value="ritardo">Ritardo</option><option value="irreperibile">Cliente irreperibile</option><option value="sostituzione">Sostituzione articolo</option><option value="mancante">Articolo mancante</option><option value="altro">Altro</option></select></div>
+        <div><label>Ordine (numero, facoltativo)</label><input id="eOrdine" placeholder="Es. 1042"></div>
+      </div>
+      <label>Nota</label><input id="eNota" placeholder="Cosa è successo e come è stato gestito">
+      <button class="btn gold" onclick="salvaEccezione()">Registra eccezione</button>
+      <h3>Storico eccezioni</h3>
+      <div id="excList"></div>
+    </div>
+  </section>
+
+  <!-- AVVISI -->
+  <section id="v-avvisi" class="sect">
+    <div class="card">
+      <h2>🔔 Centro notifiche</h2>
+      <button class="btn small" onclick="segnaTuttiLetti()">✔️ Segna tutti come letti</button>
+      <button class="btn small grey" onclick="chiediPermessoNotifiche()">📲 Attiva notifiche del browser</button>
+      <span class="mut" id="notifState"></span>
+      <div id="alertList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- RECENSIONI -->
+  <section id="v-recensioni" class="sect">
+    <div class="card">
+      <h2>⭐ Recensioni</h2>
+      <p>Media: <b class="big" id="revMedia">—</b> <span class="stars" id="revStars"></span> <span class="mut" id="revCount"></span></p>
+      <div class="grid">
+        <div><label>Stelle</label><select id="rStelle"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+        <div><label>Piatto citato (facoltativo)</label><input id="rPiatto" placeholder="Es. Pizza Margherita"></div>
+      </div>
+      <label>Testo della recensione</label><textarea id="rTesto" rows="2" placeholder="Cosa ha scritto il cliente…"></textarea>
+      <label>Fonte</label><select id="rFonte"><option>Deliveroo</option><option>Google</option><option>Telefono</option><option>Altro</option></select>
+      <button class="btn" onclick="salvaRecensione()">💾 Salva recensione</button>
+      <div id="revList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- CASSA -->
+  <section id="v-cassa" class="sect">
+    <div class="card">
+      <h2>🧾 Chiusura turno / giornata</h2>
+      <p class="mut">La riconciliazione considera gli ordini <b>completati</b> non ancora inclusi in una chiusura precedente.</p>
+      <div id="cassaPrev"></div>
+      <div class="grid">
+        <div><label>Promozioni applicate (€)</label><input id="cPromo" type="number" step="0.50" min="0" value="0"></div>
+        <div><label>Rimborsi ai clienti (€)</label><input id="cRimborsi" type="number" step="0.50" min="0" value="0"></div>
+      </div>
+      <button class="btn teal" onclick="chiudiTurno()">🔒 Chiudi turno e salva riconciliazione</button>
+      <h3>📊 Indicatori (tutti gli ordini)</h3>
+      <div id="kpiBox"></div>
+      <h3>Storico chiusure</h3>
+      <div id="closureList"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" class="sect">
+    <div class="card" id="adminLock">
+      <h2>🔒 Area riservata</h2>
+      <p class="mut">Inserisci il PIN per gestire impostazioni, dati e area riservata (predefinito 1234).</p>
+      <label>PIN</label><input id="pinIn" type="password" inputmode="numeric" style="max-width:220px">
+      <button class="btn" onclick="unlockAdmin()">Sblocca</button>
+    </div>
+    <div class="card hidden" id="adminBody">
+      <h2>⚙️ Impostazioni</h2>
+      <label>Nome del locale</label><input id="sLocale" value="Il Mio Ristorante">
+      <div class="grid">
+        <div><label>Commissione Deliveroo stimata (%)</label><input id="sComm" type="number" step="1" min="0" max="60"></div>
+        <div><label>Soglia ritardo ordini (minuti)</label><input id="sLate" type="number" step="1" min="1"></div>
+      </div>
+      <label>Nuovo PIN (lascia vuoto per non cambiarlo)</label><input id="sPin" type="password" inputmode="numeric" style="max-width:220px">
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sSound" style="width:auto"> Suono allarme per i nuovi ordini</label>
+      <button class="btn" onclick="salvaImpostazioni()">💾 Salva impostazioni</button>
+      <h3>💾 Dati (solo su questo dispositivo)</h3>
+      <button class="btn grey" onclick="esportaDati()">⬇️ Esporta dati (JSON)</button>
+      <label style="display:inline-block">⬆️ Importa dati<input type="file" id="impFile" accept=".json" class="hidden" onchange="importaDati(event)"></label>
+      <h3>🎲 Dati di prova</h3>
+      <button class="btn gold" onclick="generaOrdineProva()">Genera ordine di prova</button>
+      <button class="btn red" onclick="azzeraDatiProva()">🗑️ Azzera ordini, eccezioni, recensioni e chiusure (il menu resta)</button>
+      <button class="btn red" onclick="resetCompleto()">⚠️ Ripristino completo (anche il menu torna a quello di esempio)</button>
+    </div>
+  </section>
+
+  <p class="mut" style="text-align:center;margin-top:18px">App Deliveroo di Bisesi Gianluca · Versione operativa autonoma — il collegamento live a Deliveroo richiede le credenziali API partner del ristorante (Deliveroo Partner Hub).</p>
+</main>
+
+<div id="stampa"></div>
+
+<script>
+const KEY='deliverooGB1';
+const $=id=>document.getElementById(id);
+const eur=n=>'€ '+(Math.round((+n||0)*100)/100).toFixed(2).replace('.',',');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ora=ts=>new Date(ts).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const MENU_DEMO=[
+ {id:'p1',nome:'Pizza Margherita',cat:'Pizze',desc:'Pomodoro, fior di latte, basilico',all:['glutine','latte'],extra:['mozzarella extra','bufala','piccante'],pt:6.50,pd:7.90,esa:false},
+ {id:'p2',nome:'Pizza Diavola',cat:'Pizze',desc:'Pomodoro, mozzarella, salame piccante',all:['glutine','latte'],extra:['cipolla','olive'],pt:8.50,pd:9.90,esa:false},
+ {id:'p3',nome:'Spaghetti alla Carbonara',cat:'Primi',desc:'Guanciale, uovo, pecorino, pepe nero',all:['glutine','uova','latte'],extra:['pecorino extra'],pt:11.00,pd:12.90,esa:false},
+ {id:'p4',nome:'Lasagna alla Bolognese',cat:'Primi',desc:'Ragù di manzo, besciamella, parmigiano',all:['glutine','latte','uova','sedano'],extra:[],pt:12.00,pd:13.90,esa:false},
+ {id:'p5',nome:'Tagliata di Manzo',cat:'Secondi',desc:'Rucola, grana, pomodorini',all:['latte'],extra:['patate al forno'],pt:18.00,pd:20.90,esa:false},
+ {id:'p6',nome:'Pollo alla Griglia',cat:'Secondi',desc:'Pollo ruspante marinato alle erbe',all:[],extra:['insalata','patate'],pt:13.00,pd:15.50,esa:false},
+ {id:'p7',nome:'Insalata Caesar',cat:'Insalate',desc:'Pollo, crostini, grana, salsa Caesar',all:['glutine','uova','latte','pesce'],extra:['pollo extra'],pt:9.50,pd:11.50,esa:false},
+ {id:'p8',nome:'Patatine Fritte',cat:'Contorni',desc:'Patate fresche fritte, sale marino',all:[],extra:['maionese','ketchup'],pt:4.50,pd:5.50,esa:false},
+ {id:'p9',nome:'Tiramisù Classico',cat:'Dolci',desc:'Savoiardi, caffè, mascarpone, cacao',all:['glutine','latte','uova'],extra:[],pt:6.00,pd:7.50,esa:false},
+ {id:'p10',nome:'Cheesecake ai Frutti di Bosco',cat:'Dolci',desc:'Base biscotto, crema al formaggio, frutti di bosco',all:['glutine','latte'],extra:[],pt:6.50,pd:7.90,esa:false},
+ {id:'p11',nome:'Acqua Minerale 50cl',cat:'Bevande',desc:'Naturale o frizzante',all:[],extra:[],pt:1.50,pd:2.00,esa:false},
+ {id:'p12',nome:'Coca-Cola 33cl',cat:'Bevande',desc:'Lattina fredda',all:[],extra:[],pt:2.50,pd:3.00,esa:false}
+];
+
+function statoDefault(){return{
+ locale:'Il Mio Ristorante', pin:'1234',
+ menu:JSON.parse(JSON.stringify(MENU_DEMO)),
+ orders:[], reviews:[], closures:[], exceptions:[], alerts:[],
+ seq:1000, prep:15, comm:30, lateMin:20, sound:true, pausedUntil:0, admin:false
+};}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||statoDefault();}catch(e){S=statoDefault();}
+if(!S.menu)S=statoDefault();
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+save();
+
+/* ---------- Allarmi ---------- */
+let AC=null;
+function beep(){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.setValueAtTime(.18,AC.currentTime);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.5);o.stop(AC.currentTime+.55);setTimeout(()=>{try{const o2=AC.createOscillator(),g2=AC.createGain();o2.connect(g2);g2.connect(AC.destination);o2.frequency.value=1174;g2.gain.setValueAtTime(.15,AC.currentTime);o2.start();g2.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.4);o2.stop(AC.currentTime+.45);}catch(e){}},220);}catch(e){}}
+function notify(testo){if('Notification' in window&&Notification.permission==='granted'){try{new Notification('🛵 App Deliveroo GB',{body:testo});}catch(e){}}}
+function allarme(tipo,testo,bad){
+ S.alerts.unshift({id:uid(),ts:Date.now(),tipo:testo?tipo:'info',testo,bad:!!bad,read:false});
+ if(S.alerts.length>120)S.alerts.length=120;
+ save();rBadge();rAvvisi();
+}
+function chiediPermessoNotifiche(){if(!('Notification' in window)){alert('Questo browser non supporta le notifiche.');return;}Notification.requestPermission().then(()=>{rNotifState();alert('Permesso notifiche: '+Notification.permission);});}
+function rNotifState(){const el=$('notifState');if(el)el.textContent=('Notification' in window)?('Stato notifiche browser: '+Notification.permission):'Notifiche non supportate da questo browser.';}
+function rBadge(){const n=S.alerts.filter(a=>!a.read).length;const b=$('bellBadge');b.textContent=n;b.classList.toggle('hidden',n===0);}
+
+/* ---------- Navigazione ---------- */
+function show(v){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.querySelectorAll('.sect').forEach(s=>s.classList.remove('on'));
+ $('v-'+v).classList.add('on');
+ if(v==='bacheca')rBacheca(); if(v==='nuovo')rNuovo(); if(v==='menu')rMenu();
+ if(v==='rider'){rRider();rEccezioni();} if(v==='avvisi')rAvvisi();
+ if(v==='recensioni')rRecensioni(); if(v==='cassa')rCassa(); if(v==='admin')rAdmin();
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='admin'&&!S.admin){show('admin');return;}show(b.dataset.v);});
+$('bellBtn').onclick=()=>show('avvisi');
+
+/* ---------- Ordini ---------- */
+function prezzo(o,p){return o.canale==='deliveroo'?p.pd:p.pt;}
+function totOrdine(o){return o.items.reduce((t,i)=>t+i.prezzo*i.qty,0);}
+function attivi(){return S.orders.filter(o=>o.stato==='attesa'||o.stato==='preparazione');}
+function nuovoOrdine(items,canale,metodo,cliente){
+ if(canale==='deliveroo'&&S.pausedUntil>Date.now()){alert('⏸️ Gli ordini Deliveroo sono in PAUSA: impossibile accettare nuovi ordini dalla piattaforma finché la pausa non scade.');return null;}
+ const o={id:uid(),num:++S.seq,ts:Date.now(),canale,metodo,cliente:cliente||'',items:items.map(i=>({pid:i.pid,nome:i.nome,qty:i.qty,prezzo:i.prezzo,extra:i.extra||'',pick:false})),stato:'attesa',tAcc:null,tPronto:null,tRitiro:null,motivoRifiuto:'',mancanze:[],rider:'',eta:null,checkin:false,chiuso:false,lateFlag:false};
+ S.orders.unshift(o);save();
+ allarme('ordine','🛎️ Nuovo ordine #'+o.num+' ('+canaleLabel(canale)+') — '+eur(totOrdine(o)));
+ beep();notify('Nuovo ordine #'+o.num+' — '+eur(totOrdine(o)));
+ rBacheca();return o;
+}
+function canaleLabel(c){return c==='deliveroo'?'🛵 Deliveroo':(c==='tavolo'?'🍽️ Tavolo':'🥡 Asporto');}
+function metodoLabel(m){return m==='piattaforma'?'Piattaforma':(m==='carta'?'Carta':'Contanti');}
+function findOrd(id){return S.orders.find(o=>o.id===id);}
+function accetta(id){const o=findOrd(id);if(!o)return;o.stato='preparazione';o.tAcc=Date.now();save();rBacheca();}
+function rifiuta(id){
+ const o=findOrd(id);if(!o)return;
+ const motivi=['Tempo di attesa troppo lungo','Articolo esaurito','Cucina al completo','Chiusura imminente','Altro'];
+ const m=prompt('Motivo del rifiuto:\n'+motivi.map((x,i)=>(i+1)+'. '+x).join('\n'),'1');
+ if(m===null)return;const idx=Math.max(0,Math.min(motivi.length-1,(parseInt(m,10)||1)-1));
+ o.stato='rifiutato';o.motivoRifiuto=motivi[idx];o.chiuso=true;save();
+ allarme('rifiuto','❌ Ordine #'+o.num+' rifiutato: '+o.motivoRifiuto,true);
+ rBacheca();
+}
+function togglePick(id,pid,el){const o=findOrd(id);if(!o)return;const it=o.items.find(i=>i.pid===pid);if(it)it.pick=el.checked;save();rBacheca();}
+function pronto(id){
+ const o=findOrd(id);if(!o)return;
+ const mancanti=o.items.filter(i=>!i.pick);
+ if(mancanti.length){
+   if(!confirm('⚠️ Mancano '+mancanti.length+' articoli non spuntati:\n'+mancanti.map(i=>'• '+i.nome+' ×'+i.qty).join('\n')+'\n\nConfermi lo stesso «Pronto al ritiro»? L\'ammanco verrà registrato.'))return;
+   o.mancanze=mancanti.map(i=>({nome:i.nome,qty:i.qty}));
+   o.mancanze.forEach(mn=>S.exceptions.unshift({id:uid(),ts:Date.now(),tipo:'mancante',ordine:o.num,nota:'Ammanco in picking: '+mn.nome+' ×'+mn.qty}));
+   allarme('ammanco','⚠️ Ordine #'+o.num+' pronto con ammanco: '+mancanti.map(i=>i.nome).join(', '),true);
+ }
+ o.stato='pronto';o.tPronto=Date.now();save();rBacheca();show('bacheca');
+}
+function stampaComanda(id){
+ const o=findOrd(id);if(!o)return;
+ $('stampa').innerHTML='<h1>COMANDA CUCINA</h1><p class="ctr"><b>Ordine #'+o.num+'</b> · '+canaleLabel(o.canale)+'<br>'+new Date(o.ts).toLocaleString('it-IT')+(o.cliente?'<br>'+esc(o.cliente):'')+'</p><table>'+o.items.map(i=>'<tr><td><b>'+i.qty+' ×</b></td><td>'+esc(i.nome)+(i.extra?'<br><small>+ '+esc(i.extra)+'</small>':'')+'</td></tr>').join('')+'</table><p class="tot">TOTALE '+eur(totOrdine(o))+'</p><p class="ctr">App Deliveroo di Bisesi Gianluca</p>';
+ window.print();
+}
+function elapsedMin(o){return Math.floor((Date.now()-o.ts)/60000);}
+function tClass(o){const e=elapsedMin(o);if(o.stato!=='attesa'&&o.stato!=='preparazione')return'';return e>=S.lateMin?'t-bad':(e>=Math.max(5,S.lateMin-7)?'t-warn':'t-ok');}
+function ordCard(o){
+ const e=elapsedMin(o);
+ let h='<div class="ord '+tClass(o)+'"><div class="top"><span class="num">#'+o.num+'</span><span class="pill '+(o.canale==='deliveroo'?'teal':'info')+'">'+canaleLabel(o.canale)+'</span><span class="eta">🕐 '+ora(o.ts)+' · '+e+' min</span></div>';
+ if(o.cliente)h+='<div class="mut">'+esc(o.cliente)+'</div>';
+ h+='<ul>'+o.items.map(i=>'<li>'+i.qty+' × '+esc(i.nome)+(i.extra?' <span class="mut">(+'+esc(i.extra)+')</span>':'')+'</li>').join('')+'</ul>';
+ h+='<div>Totale <span class="tot">'+eur(totOrdine(o))+'</span> <span class="mut">· '+metodoLabel(o.metodo)+'</span></div>';
+ if(o.stato==='attesa'){
+   h+='<div style="margin-top:7px"><button class="btn small teal" onclick="accetta(\''+o.id+'\')">✔️ Accetta</button><button class="btn small red" onclick="rifiuta(\''+o.id+'\')">✖ Rifiuta</button><button class="btn small grey" onclick="stampaComanda(\''+o.id+'\')">🖨️ Comanda</button></div>';
+ }else if(o.stato==='preparazione'){
+   h+='<h3 style="margin:9px 0 3px;font-size:.85rem;color:#1f4e79">✅ Picking guidato — spunta ogni articolo</h3>';
+   h+=o.items.map(i=>'<label class="pick '+(i.pick?'done':'')+'"><input type="checkbox" '+(i.pick?'checked':'')+' onchange="togglePick(\''+o.id+'\',\''+i.pid+'\',this)"><span>'+i.qty+' × '+esc(i.nome)+(i.extra?' (+'+esc(i.extra)+')':'')+'</span></label>').join('');
+   const done=o.items.filter(i=>i.pick).length;
+   h+='<div style="margin-top:7px"><button class="btn small teal" onclick="pronto(\''+o.id+'\')" '+(done===o.items.length?'':'')+'>📦 Pronto al ritiro ('+done+'/'+o.items.length+')</button><button class="btn small grey" onclick="stampaComanda(\''+o.id+'\')">🖨️ Comanda</button></div>';
+   if(done<o.items.length)h+='<div class="mut">Puoi segnare «Pronto» anche con articoli mancanti: ti verrà chiesta conferma e l\'ammanco sarà registrato.</div>';
+ }else if(o.stato==='pronto'){
+   h+='<div class="mut" style="margin-top:5px">Pronto alle '+ora(o.tPronto)+(o.rider?' · Rider: <b>'+esc(o.rider)+'</b>':'')+(o.checkin?' · ✅ rider arrivato':'')+'</div>';
+   h+='<div style="margin-top:7px"><button class="btn small" onclick="show(\'rider\')">🛵 Gestisci rider</button><button class="btn small teal" onclick="ritira(\''+o.id+'\')">✅ Ritirato</button></div>';
+ }else if(o.stato==='completato'){
+   h+='<div class="mut" style="margin-top:5px">Ritirato alle '+ora(o.tRitiro)+(o.rider?' · Rider '+esc(o.rider):'')+'</div>';
+   if(o.mancanze&&o.mancanze.length)h+='<div class="pill bad">⚠️ Ammanco: '+o.mancanze.map(m=>esc(m.nome)).join(', ')+'</div>';
+ }else if(o.stato==='rifiutato'){
+   h+='<div class="pill bad" style="margin-top:5px">Rifiutato: '+esc(o.motivoRifiuto||'')+'</div>';
+ }
+ return h+'</div>';
+}
+function rBacheca(){
+ const g={attesa:[],preparazione:[],pronto:[],completati:[]};
+ S.orders.forEach(o=>{if(g[o.stato])g[o.stato].push(o);else if(o.stato==='completato')g.completati.push(o);});
+ g.completati=S.orders.filter(o=>o.stato==='completato');
+ $('col-attesa').innerHTML=g.attesa.map(ordCard).join('')||'<p class="mut">Nessun ordine in attesa.</p>';
+ $('col-preparazione').innerHTML=g.preparazione.map(ordCard).join('')||'<p class="mut">Nessun ordine in preparazione.</p>';
+ $('col-pronto').innerHTML=g.pronto.map(ordCard).join('')||'<p class="mut">Nessun ordine pronto.</p>';
+ $('col-completati').innerHTML=g.completati.slice(0,20).map(ordCard).join('')||'<p class="mut">Nessun ordine completato.</p>';
+ $('c-att').textContent='('+g.attesa.length+')';$('c-pre').textContent='('+g.preparazione.length+')';
+ $('c-pro').textContent='('+g.pronto.length+')';$('c-com').textContent='('+g.completati.length+')';
+ const n=attivi().length;
+ $('loadTxt').textContent=n+' ordini attivi';
+ $('loadBar').style.width=Math.min(100,n*12)+'%';
+ $('prepTxt').textContent=S.prep+' min';
+ const p=$('pauseTxt');
+ if(S.pausedUntil>Date.now()){const s=Math.ceil((S.pausedUntil-Date.now())/1000);p.innerHTML='<span class="pill bad">⏸️ ORDINI IN PAUSA — riapertura tra '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>';$('pauseBtn').textContent='▶️ Riprendi ordini';}
+ else{p.innerHTML='<span class="pill ok">🟢 Ordini aperti</span>';$('pauseBtn').textContent='⏸️ Pausa ordini';}
+}
+function setPrep(m){S.prep=m;save();rBacheca();}
+function togglePause(){
+ if(S.pausedUntil>Date.now()){S.pausedUntil=0;allarme('pausa','▶️ Pausa ordini terminata: ricezione riaperta.');}
+ else{const m=parseInt(prompt('Pausa ordini per quanti minuti?','15'),10);if(!m||m<1)return;S.pausedUntil=Date.now()+m*60000;allarme('pausa','⏸️ Ordini messi in PAUSA per '+m+' minuti (throttling picchi).',true);}
+ save();rBacheca();
+}
+/* Controllo ritardi e aggiornamento tempi ogni 20 secondi */
+setInterval(()=>{
+ attivi().forEach(o=>{if(elapsedMin(o)>=S.lateMin&&!o.lateFlag){o.lateFlag=true;allarme('ritardo','⏰ Ordine #'+o.num+' in RITARDO: '+elapsedMin(o)+' minuti (soglia '+S.lateMin+').',true);beep();notify('Ordine #'+o.num+' in ritardo');save();}});
+ rBacheca();
+},20000);
+
+/* ---------- Nuovo ordine ---------- */
+let cart={};
+function rNuovo(){
+ const can=$('nCanale').value;
+ $('nArticoli').innerHTML=S.menu.map(p=>{
+   const q=cart[p.id]||0;
+   return '<div class="pick" style="align-items:center"><span style="flex:1"><b>'+esc(p.nome)+'</b> <span class="mut">'+eur(can==='deliveroo'?p.pd:p.pt)+'</span>'+(p.esa?' <span class="pill bad">ESAURITO</span>':'')+'</span>'
+   +'<button class="btn small grey" onclick="cartQty(\''+p.id+'\',-1)" '+(p.esa?'disabled':'')+'>−</button><b style="min-width:22px;text-align:center">'+q+'</b><button class="btn small teal" onclick="cartQty(\''+p.id+'\',1)" '+(p.esa?'disabled':'')+'>+</button></div>';
+ }).join('');
+ calcTotNuovo();
+}
+function cartQty(pid,d){cart[pid]=Math.max(0,(cart[pid]||0)+d);if(!cart[pid])delete cart[pid];rNuovo();}
+function calcTotNuovo(){
+ const can=$('nCanale').value;let t=0;
+ Object.keys(cart).forEach(pid=>{const p=S.menu.find(x=>x.id===pid);if(p)t+=cart[pid]*(can==='deliveroo'?p.pd:p.pt);});
+ $('nTotale').textContent=eur(t);
+}
+function creaOrdineDaForm(){
+ const can=$('nCanale').value;
+ const items=Object.keys(cart).map(pid=>{const p=S.menu.find(x=>x.id===pid);return{pid:p.id,nome:p.nome,qty:cart[pid],prezzo:(can==='deliveroo'?p.pd:p.pt)};}).filter(i=>i.qty>0);
+ if(!items.length){alert('Seleziona almeno un articolo dal menu.');return;}
+ const o=nuovoOrdine(items,can,$('nMetodo').value,$('nCliente').value.trim());
+ if(o){cart={};$('nCliente').value='';rNuovo();show('bacheca');}
+}
+$('nCanale').addEventListener('change',rNuovo);
+function generaOrdineProva(){
+ const disp=S.menu.filter(p=>!p.esa);if(disp.length<2){alert('Menu troppo ridotto per un ordine di prova.');return;}
+ const shuffled=disp.slice().sort(()=>Math.random()-.5);
+ const n=2+Math.floor(Math.random()*2);
+ const canali=['deliveroo','deliveroo','asporto','tavolo'];
+ const can=canali[Math.floor(Math.random()*canali.length)];
+ const items=shuffled.slice(0,n).map(p=>({pid:p.id,nome:p.nome,qty:1+Math.floor(Math.random()*2),prezzo:(can==='deliveroo'?p.pd:p.pt)}));
+ const o=nuovoOrdine(items,can,can==='deliveroo'?'piattaforma':(Math.random()<.5?'carta':'contanti'),'Ordine di prova');
+ if(o)show('bacheca');
+}
+
+/* ---------- Menu ---------- */
+function rMenu(){
+ const q=($('mCerca').value||'').toLowerCase();
+ $('menuList').innerHTML=S.menu.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||(p.all||[]).join(' ').includes(q)).map(p=>
+  '<div class="ord" style="border-left-color:'+(p.esa?'#b03a2e':'#00a99b')+'"><div class="top"><span class="num" style="font-size:.98rem">'+esc(p.nome)+'</span>'+(p.esa?'<span class="pill bad">ESAURITO (86)</span>':'<span class="pill ok">Disponibile</span>')+'</div>'
+  +'<div class="mut">'+esc(p.cat||'')+(p.desc?' · '+esc(p.desc):'')+'</div>'
+  +(p.all&&p.all.length?'<div class="mut">⚠️ Allergeni: '+p.all.map(esc).join(', ')+'</div>':'')
+  +(p.extra&&p.extra.length?'<div class="mut">Extra: '+p.extra.map(esc).join(', ')+'</div>':'')
+  +'<div style="margin-top:4px">Tavolo <b>'+eur(p.pt)+'</b> · Delivery <b>'+eur(p.pd)+'</b></div>'
+  +'<div style="margin-top:6px"><button class="btn small '+(p.esa?'teal':'red')+'" onclick="toggleEsaurito(\''+p.id+'\')">'+(p.esa?'✅ Rimetti disponibile':'🚫 Segna esaurito (86)')+'</button>'
+  +'<button class="btn small grey" onclick="modificaPiatto(\''+p.id+'\')">✏️ Modifica</button>'
+  +'<button class="btn small red" onclick="eliminaPiatto(\''+p.id+'\')">🗑️</button></div></div>'
+ ).join('')||'<p class="mut">Nessun piatto trovato.</p>';
+}
+function toggleEsaurito(id){const p=S.menu.find(x=>x.id===id);if(!p)return;p.esa=!p.esa;save();rMenu();if(p.esa)allarme('menu','🚫 «'+p.nome+'» segnato ESAURITO (86): non sarà più ordinabile.',true);}
+function modificaPiatto(id){
+ const p=S.menu.find(x=>x.id===id);if(!p)return;
+ $('mId').value=p.id;$('mNome').value=p.nome;$('mCat').value=p.cat||'';$('mDesc').value=p.desc||'';
+ $('mAll').value=(p.all||[]).join(', ');$('mExtra').value=(p.extra||[]).join(', ');
+ $('mPrezzoT').value=p.pt;$('mPrezzoD').value=p.pd;$('mFormTitle').textContent='✏️ Modifica piatto';
+ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+function resetFormPiatto(){['mId','mNome','mCat','mDesc','mAll','mExtra','mPrezzoT','mPrezzoD'].forEach(i=>$(i).value='');$('mFormTitle').textContent='➕ Aggiungi piatto';}
+function salvaPiatto(){
+ const nome=$('mNome').value.trim();if(!nome){alert('Inserisci il nome del piatto.');return;}
+ const pt=parseFloat($('mPrezzoT').value),pd=parseFloat($('mPrezzoD').value);
+ if(isNaN(pt)||isNaN(pd)){alert('Inserisci prezzo al tavolo e prezzo delivery.');return;}
+ const split=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+ const data={nome,cat:$('mCat').value.trim(),desc:$('mDesc').value.trim(),all:split($('mAll').value),extra:split($('mExtra').value),pt,pd};
+ const id=$('mId').value;
+ if(id){const p=S.menu.find(x=>x.id===id);Object.assign(p,data);}
+ else{S.menu.push(Object.assign({id:uid(),esa:false},data));}
+ save();resetFormPiatto();rMenu();alert('Piatto salvato ✅ Le modifiche valgono subito per i nuovi ordini.');
+}
+function eliminaPiatto(id){if(!confirm('Eliminare questo piatto dal menu?'))return;S.menu=S.menu.filter(p=>p.id!==id);save();rMenu();}
+
+/* ---------- Rider ed eccezioni ---------- */
+function rRider(){
+ const pronti=S.orders.filter(o=>o.stato==='pronto');
+ $('riderList').innerHTML=pronti.map(o=>
+  '<div class="ord t-ok"><div class="top"><span class="num">#'+o.num+'</span><span class="pill teal">'+canaleLabel(o.canale)+'</span><span class="eta">pronto '+ora(o.tPronto)+'</span></div>'
+  +'<div class="mut">'+o.items.map(i=>i.qty+' × '+esc(i.nome)).join(' · ')+'</div>'
+  +'<div class="grid" style="margin-top:7px"><div><label>Nome rider</label><input id="rd-'+o.id+'" value="'+esc(o.rider||'')+'" placeholder="Es. Ahmed"></div>'
+  +'<div><label>Arrivo stimato tra (minuti)</label><input id="eta-'+o.id+'" type="number" min="0" value="'+(o.eta==null?'':o.eta)+'" placeholder="Es. 8"></div></div>'
+  +'<div style="margin-top:7px"><button class="btn small" onclick="salvaRider(\''+o.id+'\')">💾 Salva rider/ETA</button>'
+  +(o.checkin?'<span class="pill ok">✅ Rider arrivato (check-in)</span>':'<button class="btn small gold" onclick="checkinRider(\''+o.id+'\')">📍 Rider arrivato</button>')
+  +'<button class="btn small teal" onclick="ritira(\''+o.id+'\')">✅ Ritirato dal rider</button></div></div>'
+ ).join('')||'<p class="mut">Nessun ordine in attesa di ritiro.</p>';
+}
+function salvaRider(id){const o=findOrd(id);if(!o)return;o.rider=$('rd-'+id).value.trim();const e=parseInt($('eta-'+id).value,10);o.eta=isNaN(e)?null:e;save();rRider();rBacheca();}
+function checkinRider(id){const o=findOrd(id);if(!o)return;o.checkin=true;save();allarme('rider','📍 Rider arrivato per l\'ordine #'+o.num+(o.rider?' ('+o.rider+')':'')+': fai uscire i piatti.');rRider();rBacheca();}
+function ritira(id){const o=findOrd(id);if(!o)return;o.stato='completato';o.tRitiro=Date.now();save();rBacheca();rRider();}
+function salvaEccezione(){
+ const nota=$('eNota').value.trim();if(!nota){alert('Scrivi una nota per l\'eccezione.');return;}
+ const num=parseInt($('eOrdine').value,10);
+ S.exceptions.unshift({id:uid(),ts:Date.now(),tipo:$('eTipo').value,ordine:isNaN(num)?null:num,nota});
+ save();$('eNota').value='';$('eOrdine').value='';rEccezioni();
+ allarme('eccezione','⚠️ Eccezione registrata: '+$('eTipo').selectedOptions[0].text+(isNaN(num)?'':' (ordine #'+num+')')+' — '+nota,true);
+}
+const TIPO_ECC={ritardo:'Ritardo',irreperibile:'Cliente irreperibile',sostituzione:'Sostituzione articolo',mancante:'Articolo mancante',altro:'Altro'};
+function rEccezioni(){
+ $('excList').innerHTML=S.exceptions.slice(0,40).map(x=>'<div class="alert-it"><b>'+esc(TIPO_ECC[x.tipo]||x.tipo)+'</b>'+(x.ordine?' · ordine #'+x.ordine:'')+' <span class="mut">'+new Date(x.ts).toLocaleString('it-IT')+'</span><br>'+esc(x.nota)+'</div>').join('')||'<p class="mut">Nessuna eccezione registrata.</p>';
+}
+
+/* ---------- Avvisi ---------- */
+function rAvvisi(){
+ rBadge();rNotifState();
+ $('alertList').innerHTML=S.alerts.map(a=>'<div class="alert-it '+(a.bad?'bad':'ok')+(a.read?' read':'')+'"><b>'+esc(a.testo)+'</b><br><span class="mut">'+new Date(a.ts).toLocaleString('it-IT')+'</span>'+(a.read?'':' <button class="btn small grey" onclick="segnaLetto(\''+a.id+'\')">Segna come letto</button>')+'</div>').join('')||'<p class="mut">Nessun avviso.</p>';
+}
+function segnaLetto(id){const a=S.alerts.find(x=>x.id===id);if(a)a.read=true;save();rAvvisi();}
+function segnaTuttiLetti(){S.alerts.forEach(a=>a.read=true);save();rAvvisi();}
+
+/* ---------- Recensioni ---------- */
+function rRecensioni(){
+ const n=S.reviews.length;
+ const media=n?S.reviews.reduce((t,r)=>t+r.stelle,0)/n:0;
+ $('revMedia').textContent=n?media.toFixed(1).replace('.',',')+' / 5':'—';
+ $('revStars').textContent=n?'★'.repeat(Math.round(media))+'☆'.repeat(5-Math.round(media)):'';
+ $('revCount').textContent=n?('su '+n+' recensioni'):'nessuna recensione inserita';
+ $('revList').innerHTML=S.reviews.map(r=>'<div class="alert-it ok"><span class="stars">'+'★'.repeat(r.stelle)+'☆'.repeat(5-r.stelle)+'</span> <b>'+esc(r.fonte)+'</b>'+(r.piatto?' · '+esc(r.piatto):'')+' <span class="mut">'+new Date(r.ts).toLocaleDateString('it-IT')+'</span><br>'+esc(r.testo)+'</div>').join('');
+}
+function salvaRecensione(){
+ const testo=$('rTesto').value.trim();if(!testo){alert('Inserisci il testo della recensione.');return;}
+ S.reviews.unshift({id:uid(),ts:Date.now(),stelle:parseInt($('rStelle').value,10),testo,piatto:$('rPiatto').value.trim(),fonte:$('rFonte').value});
+ save();$('rTesto').value='';$('rPiatto').value='';rRecensioni();
+ allarme('recensione','⭐ Nuova recensione ('+$('rStelle').value+' stelle) registrata: da controllare in bacheca recensioni.');
+}
+
+/* ---------- Cassa e KPI ---------- */
+function ordiniAperti(){return S.orders.filter(o=>o.stato==='completato'&&!o.chiuso);}
+function riepilogo(list){
+ const r={n:list.length,lordo:0,deliveroo:0,diretto:0,piattaforma:0,carta:0,contanti:0,comm:0};
+ list.forEach(o=>{const t=totOrdine(o);r.lordo+=t;if(o.canale==='deliveroo'){r.deliveroo+=t;r.comm+=t*S.comm/100;}else r.diretto+=t;r[o.metodo]=(r[o.metodo]||0)+t;});
+ return r;
+}
+function rCassa(){
+ const list=ordiniAperti();const r=riepilogo(list);
+ $('cassaPrev').innerHTML='<table><tr><th>Voce</th><th>Importo</th></tr>'
+ +'<tr><td>Ordini completati da riconciliare</td><td><b>'+r.n+'</b></td></tr>'
+ +'<tr><td>Lordo totale</td><td><b>'+eur(r.lordo)+'</b></td></tr>'
+ +'<tr><td>di cui canale Deliveroo</td><td>'+eur(r.deliveroo)+'</td></tr>'
+ +'<tr><td>di cui diretto (tavolo + asporto)</td><td>'+eur(r.diretto)+'</td></tr>'
+ +'<tr><td>Pagamenti piattaforma</td><td>'+eur(r.piattaforma)+'</td></tr>'
+ +'<tr><td>Pagamenti carta al locale</td><td>'+eur(r.carta)+'</td></tr>'
+ +'<tr><td>Pagamenti contanti</td><td>'+eur(r.contanti)+'</td></tr>'
+ +'<tr><td>Commissioni Deliveroo stimate ('+S.comm+'% sul canale)</td><td>− '+eur(r.comm)+'</td></tr></table>';
+ /* KPI su tutti gli ordini */
+ const tot=S.orders.length,rif=S.orders.filter(o=>o.stato==='rifiutato').length;
+ const conTempi=S.orders.filter(o=>o.tAcc&&o.tPronto);
+ const medio=conTempi.length?conTempi.reduce((t,o)=>t+(o.tPronto-o.tAcc)/60000,0)/conTempi.length:0;
+ const amm={};S.orders.forEach(o=>(o.mancanze||[]).forEach(m=>{amm[m.nome]=(amm[m.nome]||0)+m.qty;}));
+ const topAmm=Object.keys(amm).sort((a,b)=>amm[b]-amm[a]).slice(0,3);
+ $('kpiBox').innerHTML='<table><tr><th>Indicatore</th><th>Valore</th></tr>'
+ +'<tr><td>Ordini totali ricevuti</td><td><b>'+tot+'</b></td></tr>'
+ +'<tr><td>Tempo medio di preparazione (accettazione → pronto)</td><td><b>'+(conTempi.length?medio.toFixed(1).replace('.',',')+' min':'—')+'</b></td></tr>'
+ +'<tr><td>Tasso di rifiuto</td><td><b>'+(tot?Math.round(rif/tot*100):0)+'%</b> ('+rif+' rifiutati)</td></tr>'
+ +'<tr><td>Articoli più ammancati/contestati</td><td>'+(topAmm.length?topAmm.map(k=>esc(k)+' ×'+amm[k]).join(', '):'nessuno')+'</td></tr>'
+ +'<tr><td>Recensioni: media</td><td><b>'+(S.reviews.length?(S.reviews.reduce((t,x)=>t+x.stelle,0)/S.reviews.length).toFixed(1).replace('.',',')+' / 5':'—')+'</b> ('+S.reviews.length+')</td></tr></table>';
+ $('closureList').innerHTML=S.closures.map(c=>'<div class="alert-it ok"><b>Chiusura del '+new Date(c.ts).toLocaleString('it-IT')+'</b> · '+c.n+' ordini<br>Lordo '+eur(c.lordo)+' · Deliveroo '+eur(c.deliveroo)+' · Diretto '+eur(c.diretto)+'<br>Commissioni −'+eur(c.comm)+' · Promozioni −'+eur(c.promo)+' · Rimborsi −'+eur(c.rimborsi)+'<br><b>Netto stimato: '+eur(c.netto)+'</b></div>').join('')||'<p class="mut">Nessuna chiusura registrata.</p>';
+}
+function chiudiTurno(){
+ const list=ordiniAperti();if(!list.length){alert('Nessun ordine completato da riconciliare.');return;}
+ const r=riepilogo(list);
+ const promo=parseFloat($('cPromo').value)||0,rimb=parseFloat($('cRimborsi').value)||0;
+ const netto=r.lordo-r.comm-promo-rimb;
+ if(!confirm('Chiudere il turno?\n\nLordo '+eur(r.lordo)+'\nCommissioni Deliveroo −'+eur(r.comm)+'\nPromozioni −'+eur(promo)+'\nRimborsi −'+eur(rimb)+'\nNETTO STIMATO '+eur(netto)+'\n\nGli ordini verranno segnati come riconciliati.'))return;
+ S.closures.unshift({id:uid(),ts:Date.now(),n:r.n,lordo:r.lordo,deliveroo:r.deliveroo,diretto:r.diretto,piattaforma:r.piattaforma,carta:r.carta,contanti:r.contanti,comm:r.comm,promo,rimborsi:rimb,netto});
+ list.forEach(o=>o.chiuso=true);save();$('cPromo').value=0;$('cRimborsi').value=0;rCassa();
+ allarme('cassa','🧾 Chiusura turno salvata: netto stimato '+eur(netto)+' su '+r.n+' ordini.');
+}
+
+/* ---------- Admin ---------- */
+function rAdmin(){$('adminLock').classList.toggle('hidden',S.admin);$('adminBody').classList.toggle('hidden',!S.admin);if(S.admin){$('sLocale').value=S.locale;$('sComm').value=S.comm;$('sLate').value=S.lateMin;$('sSound').checked=S.sound;}}
+function unlockAdmin(){if($('pinIn').value===S.pin){S.admin=true;save();rAdmin();alert('Area riservata sbloccata ✅');}else alert('PIN non corretto.');}
+function salvaImpostazioni(){
+ S.locale=$('sLocale').value||S.locale;
+ const c=parseFloat($('sComm').value);if(!isNaN(c))S.comm=c;
+ const l=parseInt($('sLate').value,10);if(l>0)S.lateMin=l;
+ const p=$('sPin').value.trim();if(p)S.pin=p;
+ S.sound=$('sSound').checked;save();alert('Impostazioni salvate ✅');rBacheca();
+}
+function esportaDati(){
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='app-deliveroo-dati.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importaDati(ev){
+ const f=ev.target.files[0];if(!f)return;
+ const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.menu||!d.orders)throw 0;S=d;save();alert('Dati importati ✅');location.reload();}catch(e){alert('File non valido.');}};
+ rd.readAsText(f);
+}
+function azzeraDatiProva(){if(!confirm('Azzerare ordini, eccezioni, recensioni, chiusure e avvisi? Il menu resta.'))return;S.orders=[];S.exceptions=[];S.reviews=[];S.closures=[];S.alerts=[];S.seq=1000;save();rBacheca();alert('Dati operativi azzerati ✅');}
+function resetCompleto(){if(!confirm('Ripristino completo: TUTTI i dati tornano a quelli iniziali di esempio. Continuare?'))return;localStorage.removeItem(KEY);location.reload();}
+
+/* ---------- Avvio ---------- */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+rBadge();rNotifState();rBacheca();
+</script>
+</body>
+</html>
